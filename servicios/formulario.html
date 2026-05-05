@@ -1,8 +1,125 @@
-<form method = "post" action = "php/enviar.php">
-    <input type = "text" id = "campo1"/>
-    <input type = "submit" id = "enviar">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios – DreamColors</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f3ef; color: #333; }
 
-</form>
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { font-size: 1.3rem; letter-spacing: 2px; }
+        header h1 span { color: #d4af37; }
+        nav a { color: #d4af37; text-decoration: none; font-size: .85rem; margin-left: 1.5rem; }
 
+        .titulo { text-align: center; padding: 2rem 1rem 1rem; }
+        .titulo h2 { font-size: 1.4rem; color: #1a1a2e; margin-bottom: .3rem; }
+        .titulo p { color: #888; font-size: .9rem; }
 
-<script src = "script.js"></script>
+        /* Filtros */
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: .5rem;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+        .filtro {
+            padding: .4rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            background: #fff;
+            cursor: pointer;
+            font-size: .85rem;
+            font-family: inherit;
+        }
+        .filtro:hover { border-color: #d4af37; }
+        .filtro.activo { background: #d4af37; border-color: #d4af37; color: #1a1a2e; font-weight: 700; }
+
+        /* Grid de tarjetas */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 3rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+        }
+        .card-badge {
+            display: inline-block;
+            padding: .2rem .6rem;
+            border-radius: 10px;
+            font-size: .7rem;
+            font-weight: 700;
+            margin-bottom: .5rem;
+        }
+        .card-badge.estetica { background: #fce4ec; color: #880e4f; }
+        .card-badge.peluqueria { background: #e8eaf6; color: #283593; }
+        .card h3 { font-size: 1.05rem; color: #1a1a2e; margin-bottom: .4rem; }
+        .card p { font-size: .85rem; color: #777; line-height: 1.5; margin-bottom: .8rem; }
+        .card-pie {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: .6rem;
+        }
+        .card-precio { font-size: 1.2rem; font-weight: 700; color: #1a1a2e; }
+        .card-duracion { font-size: .8rem; color: #999; }
+
+        #estado { grid-column: 1 / -1; text-align: center; padding: 2rem; color: #999; }
+
+        footer {
+            background: #1a1a2e;
+            color: #777;
+            text-align: center;
+            padding: 1rem;
+            font-size: .8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>DREAM<span>COLORS</span></h1>
+    <nav>
+        <a href="formulario.html">Servicios</a>
+        <a href="backoffice.php">Backoffice</a>
+    </nav>
+</header>
+
+<div class="titulo">
+    <h2>Nuestros Servicios</h2>
+    <p>Peluquería y estética</p>
+</div>
+
+<div class="filtros">
+    <button class="filtro activo" data-tipo="">Todos</button>
+    <button class="filtro" data-tipo="peluqueria">Peluquería</button>
+    <button class="filtro" data-tipo="estetica">Estética</button>
+</div>
+
+<div id="grid" class="grid">
+    <p id="estado">Cargando servicios…</p>
+</div>
+
+<footer>&copy; 2026 DreamColors</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
