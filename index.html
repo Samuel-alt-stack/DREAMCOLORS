@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamColors</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section class="hero" id="home">
+        <header class="home-header">
+            <div class="home-header__inner">
+                <div class="home-header__top-row">
+                    <div class="home-header__user-menu" data-user-menu>
+                        <a class="home-header__account" href="login.html" aria-label="Registro o inicio de sesion" data-modal-open="loginModal" data-guest-account>
+                            <svg class="home-header__account-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="home-header__account-text">Registro / Inicio de sesi&oacute;n</span>
+                        </a>
+
+                        <button class="home-header__account home-header__account--user" type="button" aria-haspopup="true" aria-expanded="false" data-user-account hidden>
+                            <svg class="home-header__account-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="home-header__account-text" data-user-name></span>
+                        </button>
+
+                        <div class="home-header__dropdown" data-user-dropdown hidden>
+                            <a class="home-header__dropdown-item home-header__dropdown-item--admin" href="backoffice.html" data-admin-link hidden>Backoffice</a>
+                            <a class="home-header__dropdown-item" href="#" data-reservas-link>Mis reservas</a>
+                            <button class="home-header__dropdown-item" type="button" data-logout-button>Cerrar sesi&oacute;n</button>
+                        </div>
+                    </div>
+
+                    <img class="home-header__logo" src="img/logo.png" alt="DreamColors logo">
+
+                    <label class="home-header__search" aria-label="Buscar">
+                        <svg class="home-header__search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input class="home-header__search-input" type="text" placeholder="Buscar...">
+                    </label>
+                </div>
+
+                <nav class="home-header__nav" aria-label="Menu principal">
+                    <span class="home-header__nav-loading" data-main-menu-loading>Cargando menu...</span>
+                    <span class="home-header__nav-dynamic" data-main-menu></span>
+                    <a class="home-header__nav-link" href="#">Reservas</a>
+                    <a class="home-header__nav-link" href="#">Sobre nosotros</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="hero__media" aria-hidden="true">
+            <video class="hero__video hero__video--a is-active" muted playsinline preload="auto"></video>
+            <video class="hero__video hero__video--b" muted playsinline preload="auto"></video>
+        </div>
+
+        <div class="hero__overlay"></div>
+
+        <div class="hero__content">
+            <h1>DreamColors</h1>
+            <button class="hero__button" type="button">Lorem Ipsum</button>
+        </div>
+    </section>
+
+    <section class="section-two" id="section-two">
+        <div class="section-two__column section-two__column--left">
+            <div class="section-two__card">
+                <h2 class="section-two__title">Lorem ipsum dolor sit</h2>
+                <p class="section-two__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                <button class="section-two__button" type="button">saber mas</button>
+            </div>
+        </div>
+        <div class="section-two__column section-two__column--right">
+            <div class="section-two__card section-two__card--right">
+                <h2 class="section-two__title">Lorem ipsum dolor sit</h2>
+                <p class="section-two__description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                <button class="section-two__button" type="button">saber mas</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="login-modal" id="loginModal" aria-hidden="true">
+        <div class="login-modal__backdrop" data-modal-close></div>
+        <section class="login-modal__panel" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <button class="login-modal__close" type="button" aria-label="Cerrar formulario" data-modal-close>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+
+            <img class="login-modal__logo" src="img/logo-negro.png" alt="DreamColors logo">
+            <h2 class="login-modal__title" id="loginModalTitle">Iniciar sesi&oacute;n</h2>
+            <form class="login-modal__form" id="loginForm" method="post">
+                <label class="login-modal__field" for="email">
+                    <span>Email</span>
+                    <input type="text" name="email" id="email" placeholder="tu@email.com">
+                </label>
+                <label class="login-modal__field" for="password">
+                    <span>Contrase&ntilde;a</span>
+                    <input type="password" name="password" id="password" placeholder="Contrase&ntilde;a">
+                </label>
+                <input class="login-modal__submit" type="submit" value="Aceptar">
+            </form>
+            <p class="login-modal__message" id="loginMensaje"></p>
+            <a class="login-modal__signup" href="registro.html" data-modal-open="registerModal">Crear cuenta</a>
+        </section>
+    </div>
+
+    <div class="login-modal" id="registerModal" aria-hidden="true">
+        <div class="login-modal__backdrop" data-modal-close></div>
+        <section class="login-modal__panel" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+            <button class="login-modal__close" type="button" aria-label="Cerrar formulario" data-modal-close>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+
+            <img class="login-modal__logo" src="img/logo-negro.png" alt="DreamColors logo">
+            <h2 class="login-modal__title" id="registerModalTitle">Crear cuenta</h2>
+            <form class="login-modal__form" id="registroForm" method="post">
+                <label class="login-modal__field" for="registerNombre">
+                    <span>Nombre</span>
+                    <input type="text" name="nombre" id="registerNombre" placeholder="Nombre">
+                </label>
+                <label class="login-modal__field" for="registerApellido">
+                    <span>Apellido</span>
+                    <input type="text" name="apellido" id="registerApellido" placeholder="Apellido">
+                </label>
+                <label class="login-modal__field" for="registerEmail">
+                    <span>Email</span>
+                    <input type="text" name="email" id="registerEmail" placeholder="tu@email.com">
+                </label>
+                <label class="login-modal__field" for="registerTelefono">
+                    <span>Telefono</span>
+                    <input type="text" name="telefono" id="registerTelefono" placeholder="Telefono">
+                </label>
+                <label class="login-modal__field" for="registerPassword">
+                    <span>Contrase&ntilde;a</span>
+                    <input type="password" name="password" id="registerPassword" placeholder="Contrase&ntilde;a">
+                </label>
+                <input class="login-modal__submit" type="submit" value="Aceptar">
+            </form>
+            <p class="login-modal__message" id="registroMensaje"></p>
+            <a class="login-modal__signup" href="login.html" data-modal-open="loginModal">Iniciar sesi&oacute;n</a>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/registro.js"></script>
+    
+</body>
+</html>

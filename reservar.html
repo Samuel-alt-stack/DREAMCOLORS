@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar cita - DreamColors</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="services-page reservation-page" data-active-menu="reservas">
+    <header class="home-header home-header--page">
+        <div class="home-header__inner">
+            <div class="home-header__top-row">
+                <div class="home-header__user-menu" data-user-menu>
+                    <a class="home-header__account" href="login.html" aria-label="Registro o inicio de sesion" data-modal-open="loginModal" data-guest-account>
+                        <svg class="home-header__account-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span class="home-header__account-text">Registro / Inicio de sesi&oacute;n</span>
+                    </a>
+
+                    <button class="home-header__account home-header__account--user" type="button" aria-haspopup="true" aria-expanded="false" data-user-account hidden>
+                        <svg class="home-header__account-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span class="home-header__account-text" data-user-name></span>
+                    </button>
+
+                    <div class="home-header__dropdown" data-user-dropdown hidden>
+                        <a class="home-header__dropdown-item home-header__dropdown-item--admin" href="backoffice.html" data-admin-link hidden>Backoffice</a>
+                        <a class="home-header__dropdown-item" href="reservar.html#mis-reservas" data-reservas-link>Mis reservas</a>
+                        <button class="home-header__dropdown-item" type="button" data-logout-button>Cerrar sesi&oacute;n</button>
+                    </div>
+                </div>
+
+                <a class="home-header__logo-link" href="index.html" aria-label="Volver a la pagina principal">
+                    <img class="home-header__logo home-header__logo--page" src="img/logo.png" alt="DreamColors logo">
+                </a>
+
+                <label class="home-header__search" aria-label="Buscar">
+                    <svg class="home-header__search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input class="home-header__search-input" type="text" placeholder="Buscar...">
+                </label>
+            </div>
+
+            <nav class="home-header__nav" aria-label="Menu principal">
+                <span class="home-header__nav-loading" data-main-menu-loading>Cargando menu...</span>
+                <span class="home-header__nav-dynamic" data-main-menu></span>
+                <a class="home-header__nav-link is-active" href="reservar.html">Reservas</a>
+                <a class="home-header__nav-link" href="#">Sobre nosotros</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="services-main">
+        <section class="reservation-shell">
+            <div class="reservation-panel reservation-panel--wide">
+                <div class="reservation-heading">
+                    <h1>Reservar cita</h1>
+                    <p>Elige servicio, fecha y una hora disponible.</p>
+                </div>
+
+                <div class="reservation-alert" data-reservation-alert hidden></div>
+
+                <div class="reservation-layout">
+                    <section class="reservation-step">
+                        <h2>Servicio</h2>
+                        <div class="reservation-category" role="group" aria-label="Categoria">
+                            <button class="reservation-category__button is-active" type="button" data-category-option="peluqueria">Peluqueria</button>
+                            <button class="reservation-category__button" type="button" data-category-option="estetica">Estetica</button>
+                        </div>
+                        <div class="reservation-service-list" data-reservation-services>
+                            <p class="reservation-muted">Cargando servicios...</p>
+                        </div>
+                        <div class="reservation-selected-service" data-selected-service hidden></div>
+                    </section>
+
+                    <section class="reservation-step">
+                        <h2>Fecha y hora</h2>
+                        <label class="reservation-field">
+                            <span>Fecha</span>
+                            <input type="date" data-reservation-date>
+                        </label>
+                        <div class="reservation-slots" data-reservation-slots>
+                            <p class="reservation-muted">Selecciona un servicio y una fecha.</p>
+                        </div>
+                    </section>
+
+                    <aside class="reservation-summary">
+                        <h2>Resumen</h2>
+                        <div data-reservation-summary>
+                            <p class="reservation-muted">Todavia no has elegido una cita.</p>
+                        </div>
+                        <button class="reservation-confirm" type="button" data-confirm-reservation disabled>Confirmar reserva</button>
+                    </aside>
+                </div>
+            </div>
+
+            <section class="reservation-panel" id="mis-reservas">
+                <div class="reservation-heading">
+                    <h2>Mis reservas</h2>
+                    <p>Consulta tus citas pendientes, confirmadas o canceladas.</p>
+                </div>
+                <div class="my-bookings" data-my-bookings>
+                    <p class="reservation-muted">Inicia sesion para ver tus reservas.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div class="login-modal" id="loginModal" aria-hidden="true">
+        <div class="login-modal__backdrop" data-modal-close></div>
+        <section class="login-modal__panel" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <button class="login-modal__close" type="button" aria-label="Cerrar formulario" data-modal-close>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+            <img class="login-modal__logo" src="img/logo-negro.png" alt="DreamColors logo">
+            <h2 class="login-modal__title" id="loginModalTitle">Iniciar sesi&oacute;n</h2>
+            <form class="login-modal__form" id="loginForm" method="post">
+                <label class="login-modal__field" for="email"><span>Email</span><input type="text" name="email" id="email" placeholder="tu@email.com"></label>
+                <label class="login-modal__field" for="password"><span>Contrase&ntilde;a</span><input type="password" name="password" id="password" placeholder="Contrase&ntilde;a"></label>
+                <input class="login-modal__submit" type="submit" value="Aceptar">
+            </form>
+            <p class="login-modal__message" id="loginMensaje"></p>
+            <a class="login-modal__signup" href="registro.html" data-modal-open="registerModal">Crear cuenta</a>
+        </section>
+    </div>
+
+    <div class="login-modal" id="registerModal" aria-hidden="true">
+        <div class="login-modal__backdrop" data-modal-close></div>
+        <section class="login-modal__panel" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+            <button class="login-modal__close" type="button" aria-label="Cerrar formulario" data-modal-close>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+            <img class="login-modal__logo" src="img/logo-negro.png" alt="DreamColors logo">
+            <h2 class="login-modal__title" id="registerModalTitle">Crear cuenta</h2>
+            <form class="login-modal__form" id="registroForm" method="post">
+                <label class="login-modal__field" for="registerNombre"><span>Nombre</span><input type="text" name="nombre" id="registerNombre" placeholder="Nombre"></label>
+                <label class="login-modal__field" for="registerApellido"><span>Apellido</span><input type="text" name="apellido" id="registerApellido" placeholder="Apellido"></label>
+                <label class="login-modal__field" for="registerEmail"><span>Email</span><input type="text" name="email" id="registerEmail" placeholder="tu@email.com"></label>
+                <label class="login-modal__field" for="registerTelefono"><span>Telefono</span><input type="text" name="telefono" id="registerTelefono" placeholder="Telefono"></label>
+                <label class="login-modal__field" for="registerPassword"><span>Contrase&ntilde;a</span><input type="password" name="password" id="registerPassword" placeholder="Contrase&ntilde;a"></label>
+                <input class="login-modal__submit" type="submit" value="Aceptar">
+            </form>
+            <p class="login-modal__message" id="registroMensaje"></p>
+            <a class="login-modal__signup" href="login.html" data-modal-open="loginModal">Iniciar sesi&oacute;n</a>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/registro.js"></script>
+    <script src="js/reservas.js"></script>
+</body>
+</html>

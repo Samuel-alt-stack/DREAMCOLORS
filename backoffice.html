@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backoffice - DreamColors</title>
+    <link rel="stylesheet" href="css/backoffice.css">
+</head>
+<body>
+    <header class="admin-header">
+        <h1>DREAMCOLORS - Backoffice</h1>
+        <nav class="admin-header__nav" aria-label="Navegacion de administrador">
+            <a href="admin-calendario.html">Calendario reservas</a>
+            <a href="index.html">Volver a la web</a>
+            <button type="button" data-logout-button>Cerrar sesion</button>
+        </nav>
+    </header>
+
+    <main class="admin-main" data-admin-app hidden>
+        <nav class="admin-tabs" aria-label="Secciones del backoffice">
+            <button class="admin-tab is-active" type="button" data-admin-tab="servicios">Servicios</button>
+            <button class="admin-tab" type="button" data-admin-tab="horarios">Horarios</button>
+        </nav>
+
+        <div class="alert" data-alert hidden></div>
+
+        <section data-admin-section="servicios">
+            <section class="admin-toolbar" aria-label="Acciones de servicios">
+                <div>
+                    <h2>Servicios</h2>
+                    <p data-services-count>0 servicios</p>
+                </div>
+                <button class="btn btn-gold" type="button" data-new-service>+ Anadir servicio</button>
+            </section>
+
+            <section class="admin-form-card" data-form-card hidden>
+                <h3 data-form-title>Anadir servicio</h3>
+                <form data-service-form>
+                    <input type="hidden" name="id">
+                    <div class="form-grid">
+                        <label>
+                            <span>Nombre</span>
+                            <input type="text" name="nombre" required>
+                        </label>
+                        <label>
+                            <span>Categoria</span>
+                            <select name="tipoServicio" required>
+                                <option value="">-- Seleccionar --</option>
+                                <option value="peluqueria">Peluqueria</option>
+                                <option value="estetica">Estetica</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Precio</span>
+                            <input type="number" name="precio" required min="0" step="0.01">
+                        </label>
+                        <label>
+                            <span>Duracion (min)</span>
+                            <input type="number" name="duracion_minutos" required min="1">
+                        </label>
+                    </div>
+                    <label class="form-full">
+                        <span>Descripcion</span>
+                        <textarea name="descripcion"></textarea>
+                    </label>
+                    <div class="form-actions">
+                        <button class="btn btn-gold" type="submit">Guardar</button>
+                        <button class="btn btn-gray" type="button" data-cancel-form>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="table-card" aria-label="Listado de servicios">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripcion</th>
+                            <th>Precio</th>
+                            <th>Duracion</th>
+                            <th>Categoria</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody data-services-table>
+                        <tr>
+                            <td colspan="7">Cargando servicios...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <section data-admin-section="horarios" hidden>
+            <section class="admin-toolbar" aria-label="Configuracion de horarios">
+                <div>
+                    <h2>Horarios</h2>
+                    <p>Agrega, modifica o borra horarios del salon</p>
+                </div>
+            </section>
+
+            <section class="schedule-card" aria-label="Horarios del salon">
+                <form class="schedule-create" data-schedule-create-form>
+                    <label>
+                        <span>Dia</span>
+                        <select name="dia_semana" required>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes">Martes</option>
+                            <option value="Mi&eacute;rcoles">Miercoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="S&aacute;bado">Sabado</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Apertura</span>
+                        <input type="time" name="horario_inicio" required>
+                    </label>
+                    <label>
+                        <span>Cierre</span>
+                        <input type="time" name="horario_fin" required>
+                    </label>
+                    <button class="btn btn-gold" type="submit">Agregar horario</button>
+                </form>
+                <div class="schedule-status" data-schedule-status>Cargando horarios...</div>
+                <div class="schedule-grid" data-schedule-list></div>
+            </section>
+        </section>
+    </main>
+
+    <main class="admin-main admin-main--blocked" data-admin-blocked hidden>
+        <h2>Acceso restringido</h2>
+        <p>Necesitas iniciar sesion con una cuenta administradora.</p>
+        <a class="btn btn-gold" href="index.html">Ir al inicio</a>
+    </main>
+
+    <script src="js/backoffice.js"></script>
+</body>
+</html>

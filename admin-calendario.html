@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de reservas - DreamColors</title>
+    <link rel="stylesheet" href="css/backoffice.css">
+</head>
+<body>
+    <header class="admin-header">
+        <h1>DREAMCOLORS - Reservas</h1>
+        <nav class="admin-header__nav" aria-label="Navegacion de administrador">
+            <a href="backoffice.html">Servicios</a>
+            <a href="index.html">Volver a la web</a>
+            <button type="button" data-logout-button>Cerrar sesion</button>
+        </nav>
+    </header>
+
+    <main class="admin-main admin-calendar-page" data-admin-app hidden>
+        <section class="admin-toolbar" aria-label="Calendario de reservas">
+            <div>
+                <h2>Calendario de reservas</h2>
+                <p data-calendar-summary>Cargando reservas...</p>
+            </div>
+        </section>
+
+        <div class="alert" data-alert hidden></div>
+
+        <section class="calendar-card">
+            <div class="calendar-loading" data-calendar-loading>Cargando calendario...</div>
+            <div id="reservasCalendar"></div>
+        </section>
+    </main>
+
+    <main class="admin-main admin-main--blocked" data-admin-blocked hidden>
+        <h2>Acceso restringido</h2>
+        <p>Necesitas iniciar sesion con una cuenta administradora.</p>
+        <a class="btn btn-gold" href="index.html">Ir al inicio</a>
+    </main>
+
+    <aside class="reservation-drawer" data-reservation-drawer hidden aria-hidden="true">
+        <div class="reservation-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="reservationTitle">
+            <button class="reservation-drawer__close" type="button" data-close-drawer aria-label="Cerrar detalles">×</button>
+            <div class="reservation-drawer__header">
+                <span class="reservation-status" data-reservation-status></span>
+                <h2 id="reservationTitle" data-reservation-title>Reserva</h2>
+            </div>
+
+            <div class="reservation-detail-grid" data-reservation-details></div>
+
+            <form class="reservation-reschedule" data-reschedule-form>
+                <h3>Reprogramar</h3>
+                <label>
+                    <span>Nueva fecha</span>
+                    <input type="date" name="fecha" required>
+                </label>
+                <label>
+                    <span>Nueva hora</span>
+                    <input type="time" name="hora" required step="1800">
+                </label>
+                <button class="btn btn-gold" type="submit">Guardar nueva hora</button>
+            </form>
+
+            <div class="reservation-actions">
+                <button class="btn btn-gold" type="button" data-confirm-reservation>Confirmar</button>
+                <button class="btn btn-red" type="button" data-cancel-reservation>Cancelar reserva</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+    <script src="js/admin-calendario.js"></script>
+</body>
+</html>
