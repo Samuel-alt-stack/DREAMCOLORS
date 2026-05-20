@@ -1,4 +1,4 @@
-(function () {
+ (function () {
 const servicesBox = document.querySelector("[data-reservation-services]");
 const slotsBox = document.querySelector("[data-reservation-slots]");
 const dateInput = document.querySelector("[data-reservation-date]");
@@ -427,3 +427,5 @@ loadSession().catch(() => {
     renderMyBookings([]);
 });
 })();
+
+
